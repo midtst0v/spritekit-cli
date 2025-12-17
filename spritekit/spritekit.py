@@ -15,22 +15,13 @@ class Animation(Image):
         self.name = name
         self.paths = []
 
-    def add_paths(self, *paths: str):       # TODO: rework to use pathlib
+    def add_paths(self, *paths: str):
+        # TODO: divide path parsing, IO handling elsewhere.
+        # Expects a sorted list of file paths (NOT a directory!)
         '''Add path(s) and update strip.'''
         for path in paths:
-            if os.path.exists(path):
-                if os.path.isdir(path):             # path points to directory
-                    sep = ''
-                    for f in os.listdir(path):
-                        if os.sep not in path[-1]:
-                            sep = os.sep
-                        self.paths.append(f'{path}{sep}{f}')
-                else:                               # path points to file
-                    self.paths.append(path)
-                self.update()
-            else:
-                print(f'Path {path} does not exist!')
-                break
+            self.paths.append(path)
+        self.update()
 
     def del_path(self, idx: int):
         '''Pop a path off the list and update the strip.'''

@@ -1,0 +1,14 @@
+@idle
+../frames/raycat/idle
+@run
+../frames/raycat/run
+@jump
+../frames/raycat/jump
+@fall
+../frames/raycat/fall
+@skid
+../frames/raycat/skid
+@dead1
+../frames/raycat/dead1
+@dead2
+../frames/raycat/dead2
