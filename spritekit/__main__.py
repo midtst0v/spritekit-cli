@@ -1,6 +1,6 @@
 import sys
 from pathlib import Path
-def main(args):
+def main():
     '''Entry point'''
     path_in = sys.argv[1]
     
@@ -14,3 +14,6 @@ def main(args):
                 print(f'* {i.as_posix()}')
         else:
             print(item.as_posix())
+
+if __name__ == '__main__':
+    main()
