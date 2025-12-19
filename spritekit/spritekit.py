@@ -16,8 +16,6 @@ class Animation(Image):
         self.paths = []
 
     def add_paths(self, *paths: str):
-        # TODO: divide path parsing, IO handling elsewhere.
-        # Expects a sorted list of file paths (NOT a directory!)
         '''Add path(s) and update strip.'''
         for path in paths:
             self.paths.append(path)
