@@ -12,7 +12,7 @@ def main():
                                      description='Tool for creating sprite sheets')
     
     parser.add_argument('filename', help='path to a bank file')
-    parser.add_argument('-v', '--verbose', help='display all console output')
+    parser.add_argument('-v', '--verbose', action='store_true', help='display all console output')
     
     args = parser.parse_args()
     # [testing] IO logic for creating animations
