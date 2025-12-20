@@ -1,5 +1,7 @@
 class Bank:
+    '''Banks store relative paths to animation frames.'''
     def __init__(self):
+        self._bank = []
         self._data = dict()
         self._names = []
     
@@ -8,7 +10,9 @@ class Bank:
         paths = []
         try:
             f = open(filename, 'r')
-            for line in f.readlines():
+            self._bank = f.readlines()
+            f.close()
+            for line in self._bank:
                 if '@' in line:
                     paths.clear()
                     self._data.update({ line.strip() : list() })

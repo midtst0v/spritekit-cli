@@ -25,15 +25,21 @@ def main():
     bank.parse(args.filename)
 
     for anim in bank.get_names():
-        print(f'[{anim[1:]}]')
+        print(f'[{anim[1:]}]')  # print animation name
+        
         for p in bank[anim]:
-            path = Path(p)                      # set the path
+            # path is the absolute path of the parent of the bank file plus the path from the bank
+            # i.e.: pointing to raycat/raycat.skx would get absolute 
+            # paths from the relative paths defined in raycat.skx
+            path = Path(args.filename).absolute().parent.joinpath(p)
             # do the magic
             if path.exists():
                 if path.is_dir():
                     for item in path.iterdir():
                         if args.verbose:
                             print(item.name)        # print items in path
+                else:
+                    print(item.name)
             else:
                 print(f'Path {p} does not exist.')
 
