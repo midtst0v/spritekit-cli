@@ -1,12 +1,12 @@
 import argparse
 from pathlib import Path
-from spritekit import __version__
+from spritekit import __version__, __author__
 from .bank import Bank
 
 '''Entry point.'''
 def main():
     print('SpriteKit', __version__)
-    # print(f'Created by', sk.__author__)
+    print(f'Created by', __author__)
 
     parser = argparse.ArgumentParser(prog='spritekit', 
                                      description='Tool for creating sprite sheets')
@@ -15,8 +15,9 @@ def main():
     parser.add_argument('-v', '--verbose', action='store_true', help='display all console output')
     
     args = parser.parse_args()
-    # [testing] IO logic for creating animations
-    # this will be what bankparse runs when reading a bank file
+    
+    '''IO logic.'''
+
     bank = Bank()
     if not Path(args.filename).exists():
         parser.exit(f'Path {args.filename} does not exist, aborting.')
@@ -39,7 +40,7 @@ def main():
                         if args.verbose:
                             print(item.name)        # print items in path
                 else:
-                    print(item.name)
+                    print(path.name)
             else:
                 print(f'Path {p} does not exist.')
 
