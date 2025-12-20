@@ -2,7 +2,6 @@
 SpriteKit's module, providing Animation and Sheet classes.
 '''
 
-import os
 from wand.image import Image
 
 class Animation(Image):
