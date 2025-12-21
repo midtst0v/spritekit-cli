@@ -14,6 +14,7 @@ def main():
     
     parser.add_argument('filename', help='path to a bank file')
     parser.add_argument('-v', '--verbose', action='store_true', help='display all console output')
+    parser.add_argument('-l', '--lowres', action='store_true', help='limit colors and use 1-bit alpha')
     
     args = parser.parse_args()
     
@@ -58,12 +59,20 @@ def main():
     outpath = Path(args.filename).absolute().parent.joinpath('sheet.png')
     try:
         f = open(outpath, 'wb')
+        if args.lowres:
+            process(sheet, 24, 8, 0)    # TODO: add flags for this
         sheet.save(f)
     except:     # failed to write to path
         parser.exit(-1, f'Could not write to path: {args.output}')
         return
     sheet.close()
     parser.exit(0, f'Sheet saved at {outpath}\n')
+
+def process(sheet, colors: int, depth: int, alpha = -1):
+    if alpha >= 0 and alpha <= 1:
+        sheet.threshold(alpha, 'a')
+    sheet.kmeans(colors)
+    sheet.depth = depth
 
 if __name__ == '__main__':
     main()
