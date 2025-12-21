@@ -1,6 +1,7 @@
 import argparse
 from pathlib import Path
 from spritekit import __version__, __author__
+from .spritekit import Animation, Sheet
 from .bank import Bank
 
 '''Entry point.'''
@@ -18,14 +19,17 @@ def main():
     
     '''IO logic.'''
 
-    bank = Bank()
     if not Path(args.filename).exists():
         parser.exit(f'Path {args.filename} does not exist, aborting.')
         return
-
+    
+    bank = Bank()
     bank.parse(args.filename)
 
+    sheet = Sheet()
+
     for anim in bank.get_names():
+        active = sheet.add_anim(anim[1:])
         print(f'[{anim[1:]}]')  # print animation name
         
         for p in bank[anim]:
@@ -35,14 +39,31 @@ def main():
             path = Path(args.filename).absolute().parent.joinpath(p)
             # do the magic
             if path.exists():
-                if path.is_dir():
+                if path.is_dir(): # if path points to directory
                     for item in path.iterdir():
+                        active.add_path(item.absolute())
                         if args.verbose:
-                            print(item.name)        # print items in path
-                else:
-                    print(path.name)
+                            print(item.name)        # VERBOSE: print items in path
+                else: # if path points to a file
+                    active.add_path(path.absolute())
+                    if args.verbose:
+                        print(path.name)            # VERBOSE: print item path
+                active.update()
             else:
-                print(f'Path {p} does not exist.')
+                parser.exit(-1, f'{anim[1:]}: Path {p} not found!')
+                return
+    sheet.update()
+
+    '''Write sheet to disk.'''
+    outpath = Path(args.filename).absolute().parent.joinpath('sheet.png')
+    try:
+        f = open(outpath, 'wb')
+        sheet.save(f)
+    except:     # failed to write to path
+        parser.exit(-1, f'Could not write to path: {args.output}')
+        return
+    sheet.close()
+    parser.exit(0, f'Sheet saved at {outpath}\n')
 
 if __name__ == '__main__':
     main()

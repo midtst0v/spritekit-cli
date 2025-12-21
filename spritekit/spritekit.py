@@ -14,27 +14,21 @@ class Animation(Image):
         self.name = name
         self.paths = []
 
-    def add_paths(self, *paths: str):
-        '''Add path(s) and update strip.'''
-        for path in paths:
-            self.paths.append(path)
-        self.update()
+    def add_path(self, path: str):
+        '''Add a path to the list. `update()` must be called when finished.'''
+        self.paths.append(path)
 
     def del_path(self, idx: int):
-        '''Pop a path off the list and update the strip.'''
+        '''Pop a path off the list. `update()` must be called when finished.'''
         frame = self.paths.pop(idx)
-        self.update()
         return frame
     
     def update(self):
-        '''Update the animation's stack and sort frame paths.
-        Clears the strip before sorting.'''
+        '''Update the animation's stack. Clears the strip.'''
         self.clear()
-        self.paths.sort()
         for path in self.paths:
             with Image(filename = path) as frame:
                 self.image_add(frame)
-            print(f'\t* {path}')
 
     def get_strip(self):
         '''Get a strip from frames resident in the stack. If the animation has no frames, returns the animation itself.'''
