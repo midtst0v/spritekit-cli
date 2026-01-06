@@ -61,10 +61,9 @@ def main():
         f = open(outpath, 'wb')
         if args.lowres:
             process(sheet, 24, 8, 0)    # TODO: add flags for this
-        sheet.save(f)
     except:     # failed to write to path
         parser.exit(-1, f'Could not write to path: {outpath}')
-        return
+    sheet.save(f)
     sheet.close()
     parser.exit(0, f'Sheet saved at {outpath}\n')
 
