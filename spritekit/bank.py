@@ -10,17 +10,24 @@ class Bank:
         paths = []
         try:
             f = open(filename, 'r')
-            self._bank = f.readlines()
-            f.close()
+        except:
+            return []
+        
+        self._bank = f.readlines()
+        f.close()
+        if self._bank:
             for line in self._bank:
-                if '@' in line:
+                if '@' in line:     # parse anim name (just a delimiter right now)
                     paths.clear()
                     self._data.update({ line.strip() : list() })
                     self._data.get(line)
-                else:
-                    self._data.get(self.get_names()[ len(self._names)-1 ]).append(line.strip())
+                else:               # get dirs in current anim, raising exception if line blank
+                    this_path = self._data.get(self.get_names()[ len(self._names)-1 ])
+                    assert line.strip() != '', f'Malformed bank: {filename} (invalid path entry)'
+                    this_path.append(line.strip())
             return self._data
-        except:
+        else:                       # handle empty bank
+            print(f'[{filename}]: bank empty, nothing to do!')
             return []
     
     def get_names(self):
