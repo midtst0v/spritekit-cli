@@ -4,8 +4,8 @@ idle
 run
 @jump
 jump
-@fall
-fall
+@dive
+dive
 @skid
 skid
 @dead1
